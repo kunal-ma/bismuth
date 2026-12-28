@@ -1,0 +1,13 @@
+{
+    "manifest_version": 3,
+    "name": "Bismuth",
+    "version": "1.0.0",
+    "description": "Analyse and visualize JSON data in your browser",
+    "permissions": ["activeTab", "scripting", "storage"],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "action": {
+        "default_title": "Open in Bismuth"
+    }
+}
