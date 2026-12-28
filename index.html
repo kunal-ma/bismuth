@@ -4,6 +4,173 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Bismuth</title>
+        <link rel="stylesheet" href="styles.css" />
     </head>
-    <body></body>
+    <body class="viewer-body">
+        <header class="toolbar">
+            <div class="brand">
+                <h1>
+                    <img
+                        class="brand-icon"
+                        src="static/icon128.png"
+                        width="20"
+                        height="20"
+                        alt=""
+                    />
+                    Bismuth
+                </h1>
+                <nav class="tabs">
+                    <button class="tab active" data-view="graph">Graph</button>
+                    <button class="tab" data-view="patterns">
+                        Table & Patterns
+                    </button>
+                    <button class="tab" data-view="diff">Comparison</button>
+                </nav>
+            </div>
+
+            <div class="controls">
+                <button id="btn-toggle-input" class="btn secondary">
+                    Paste JSON
+                </button>
+                <button id="btn-clear" class="btn secondary">Clear</button>
+            </div>
+        </header>
+
+        <div id="stats-bar" class="stats-bar hidden">
+            <div id="stats-metrics" class="stats-metrics"></div>
+            <div id="stats-source" class="stats-source"></div>
+        </div>
+
+        <div id="status-banner" class="banner hidden"></div>
+
+        <section id="input-panel" class="input-panel hidden">
+            <textarea
+                id="json-input"
+                placeholder="Paste primary JSON here..."
+            ></textarea>
+            <div class="panel-actions">
+                <button id="btn-visualize" class="btn primary">
+                    Load & Analyze
+                </button>
+            </div>
+        </section>
+
+        <!-- View 1: Graph + Integrated Search Results Sidebar -->
+        <main id="view-graph" class="view-pane active">
+            <div class="graph-layout">
+                <aside class="graph-sidebar">
+                    <div class="sidebar-search">
+                        <div class="search-input-row">
+                            <input
+                                type="text"
+                                id="graph-search-input"
+                                placeholder="Search or key:value..."
+                                title="Supports key:value syntax. Toggle .* for regex on both sides."
+                            />
+                            <button
+                                id="btn-graph-regex"
+                                class="toggle-btn"
+                                title="Toggle Regex (.*)"
+                            >
+                                .*
+                            </button>
+                        </div>
+                        <div id="graph-search-meta" class="search-meta">
+                            Type to search all objects
+                        </div>
+                    </div>
+                    <div
+                        id="graph-search-results"
+                        class="search-results-list"
+                    ></div>
+                </aside>
+
+                <div class="graph-main">
+                    <div id="graph-breadcrumbs" class="breadcrumbs"></div>
+                    <div id="graph-canvas" class="graph-canvas">
+                        <svg id="graph-edges" class="graph-edges"></svg>
+                        <div id="graph-nodes" class="graph-nodes"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- View 2: Full-Width Table + Always-Open Pattern Report -->
+        <main id="view-patterns" class="view-pane">
+            <div class="patterns-layout">
+                <section class="panel-box">
+                    <div class="panel-box-header">
+                        <h3>Detected Collections & Table View</h3>
+                        <div class="collection-picker">
+                            <label for="array-selector">Array:</label>
+                            <select
+                                id="array-selector"
+                                class="ui-select"
+                            ></select>
+                        </div>
+                    </div>
+                    <div id="table-container" class="table-container"></div>
+                </section>
+
+                <section class="panel-box">
+                    <div class="panel-box-header">
+                        <h3>Pattern & Anomaly Report</h3>
+                    </div>
+                    <div
+                        id="patterns-report"
+                        class="patterns-report-grid"
+                    ></div>
+                </section>
+            </div>
+        </main>
+
+        <!-- View 3: VS Code-Style Split Diff -->
+        <main id="view-diff" class="view-pane">
+            <div class="diff-controls-bar">
+                <div class="diff-mode-group">
+                    <label for="diff-mode">Mode:</label>
+                    <select id="diff-mode" class="ui-select">
+                        <option value="internal">
+                            Compare two objects inside loaded JSON
+                        </option>
+                        <option value="external">
+                            Compare loaded JSON vs pasted JSON B
+                        </option>
+                    </select>
+                </div>
+                <div id="diff-internal-pickers" class="diff-pickers">
+                    <label
+                        >Object A:
+                        <select id="diff-obj-a" class="ui-select"></select
+                    ></label>
+                    <label
+                        >Object B:
+                        <select id="diff-obj-b" class="ui-select"></select
+                    ></label>
+                </div>
+                <button id="btn-run-diff" class="btn primary">
+                    Run Comparison
+                </button>
+            </div>
+
+            <div id="diff-external-panel" class="diff-input-grid hidden">
+                <div class="diff-input-col">
+                    <h3>Baseline (Loaded JSON)</h3>
+                    <textarea id="diff-base-preview" readonly></textarea>
+                </div>
+                <div class="diff-input-col">
+                    <h3>Compare Against (Paste JSON B)</h3>
+                    <textarea
+                        id="diff-target-input"
+                        placeholder="Paste second JSON to compare..."
+                    ></textarea>
+                </div>
+            </div>
+
+            <div id="diff-summary" class="diff-summary hidden"></div>
+            <div id="diff-output" class="split-diff-container"></div>
+        </main>
+
+        <script src="viewer.js"></script>
+    </body>
 </html>
